@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Booking Dashboard | BlueLine Transit{% endblock %}
+{% block content %}
+<section class="page-hero dashboard-hero">
+    <div>
+        <p class="eyebrow">Passenger dashboard</p>
+        <h1>Book, manage, and track your bus journey</h1>
+        <p>Choose a dedicated service page for a normal ticket, weekly or monthly bus pass, or discounted student pass.</p>
+    </div>
+    <div class="hero-stat-group">
+        <div class="hero-stat"><strong>{{ ticket_count }}</strong><span>Booked tickets</span></div>
+        <div class="hero-stat"><strong>{{ pass_count }}</strong><span>Saved passes</span></div>
+    </div>
+</section>
+
+<section class="service-grid">
+    <a href="{% url 'ticket_booking' %}" class="service-card primary-service">
+        <span class="service-kicker">1 hour valid</span>
+        <h2>Normal Ticket Booking</h2>
+        <p>Book a single journey ticket, view it immediately, and track your ride from pickup to drop.</p>
+        <span class="service-action">Book ticket</span>
+    </a>
+    <a href="{% url 'bus_pass' %}" class="service-card">
+        <span class="service-kicker">Weekly / Monthly</span>
+        <h2>Bus Pass</h2>
+        <p>Request a regular travel pass for daily routes with a clean separate form.</p>
+        <span class="service-action">Apply for pass</span>
+    </a>
+    <a href="{% url 'student_pass' %}" class="service-card">
+        <span class="service-kicker">Student discount</span>
+        <h2>Student Pass</h2>
+        <p>Submit institution and student ID details for a discounted travel pass.</p>
+        <span class="service-action">Apply student pass</span>
+    </a>
+</section>
+
+<section class="availability-section">
+    <div class="section-head">
+        <h2>Live Seat Availability</h2>
+        <p>Choose a bus with open seats before booking your normal ticket or pass.</p>
+    </div>
+    <div class="bus-grid">
+        {% for bus in buses %}
+            <article class="bus-card {% if bus.is_full %}full-bus{% endif %}">
+                <div>
+                    <span class="bus-number">{{ bus.bus_number }}</span>
+                    <h3>{{ bus.route_name }}</h3>
+                    <p>{{ bus.start_point }} to {{ bus.end_point }}</p>
+                </div>
+                <div class="seat-meter">
+                    <span>{{ bus.available_seats }} of {{ bus.total_seats }} seats available</span>
+                    <div class="meter"><span style="width: {% widthratio bus.available_seats bus.total_seats 100 %}%"></span></div>
+                </div>
+                {% if bus.is_full %}<strong class="full-label">Bus is Full</strong>{% endif %}
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="quick-panel">
+    <div>
+        <p class="eyebrow">Booked ticket visibility</p>
+        <h2>Your latest tickets</h2>
+        <p class="muted">Every ticket you book appears on the My Tickets page with expiry and route progress.</p>
+    </div>
+    <a href="{% url 'my_tickets' %}" class="secondary-btn">Open My Tickets</a>
+</section>
+
+{% if recent_tickets %}
+<section class="recent-section slim-section">
+    <div class="recent-list">
+        {% for ticket in recent_tickets %}
+            <div class="recent-item">
+                <strong>#{{ ticket.id }} - {{ ticket.bus.bus_number }}</strong>
+                <span>{{ ticket.from_stop }} to {{ ticket.to_stop }}</span>
+                <a href="{% url 'ticket_tracking' ticket.id %}" class="mini-link">Track</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

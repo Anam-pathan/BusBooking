@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Normal Ticket Booking | BlueLine Transit{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero">
+    <div>
+        <p class="eyebrow">Normal ticket</p>
+        <h1>Book a single journey ticket</h1>
+        <p>Your ticket will be valid for 1 hour after booking and will appear on the My Tickets page with journey tracking.</p>
+    </div>
+    <a href="{% url 'my_tickets' %}" class="hero-link">View tickets</a>
+</section>
+
+<section class="split-page">
+    <article class="booking-card feature-form">
+        <div class="card-head">
+            <span class="option-icon">T</span>
+            <div><h2>Ticket details</h2><p>Select bus, pickup, and drop point for this journey.</p></div>
+        </div>
+        <form method="post" class="form-card">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="primary-btn full">Book Ticket</button>
+        </form>
+    </article>
+
+    <aside class="side-info-panel">
+        <h2>Route availability</h2>
+        <div class="stacked-buses">
+            {% for bus in buses %}
+                <div class="mini-bus {% if bus.is_full %}full-bus{% endif %}">
+                    <strong>{{ bus.bus_number }}</strong>
+                    <span>{{ bus.start_point }} to {{ bus.end_point }}</span>
+                    <em>{% if bus.is_full %}Bus is Full{% else %}{{ bus.available_seats }} seats left{% endif %}</em>
+                </div>
+            {% endfor %}
+        </div>
+    </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Login | BlueLine Transit{% endblock %}
+{% block content %}
+<section class="auth-shell">
+    <div class="auth-panel">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Login to your transit account</h1>
+        <p class="muted">Book tickets, manage passes, and access journey tracking from one place.</p>
+        <form method="post" class="form-card">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <label>Username {{ form.username }}</label>
+            <label>Password {{ form.password }}</label>
+            <button type="submit" class="primary-btn full">Login</button>
+        </form>
+        <p class="auth-link">New passenger? <a href="{% url 'signup' %}">Create an account</a></p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BlueLine Transit{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{% url 'booking' %}" class="brand">
+            <span class="brand-mark">BT</span>
+            <span>BlueLine Transit</span>
+        </a>
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                <a href="{% url 'booking' %}">Booking</a>
+                <a href="{% url 'ticket_booking' %}">Ticket</a>
+                <a href="{% url 'bus_pass' %}">Bus Pass</a>
+                <a href="{% url 'student_pass' %}">Student Pass</a>
+                <a href="{% url 'my_tickets' %}">My Tickets</a>
+                <a href="{% url 'tracking' %}">Track Bus</a>
+                <a href="{% url 'complaints' %}">Complaints</a>
+                <a href="{% url 'logout' %}" class="nav-pill">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'signup' %}" class="nav-pill">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    {% if messages %}
+        <div class="message-wrap">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <span>BlueLine Transit</span>
+        <span>Fast booking, safer journeys, smarter city travel.</span>
+    </footer>
+</body>
+</html>

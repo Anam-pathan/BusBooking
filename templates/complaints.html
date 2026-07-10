@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Complaints | BlueLine Transit{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero safety-hero">
+    <div>
+        <p class="eyebrow">Passenger support</p>
+        <h1>Complaints and women's security</h1>
+        <p>Submit bus-specific service complaints or safety reports. Records are stored in the SQLite database.</p>
+    </div>
+</section>
+
+<section class="complaint-grid">
+    <article class="complaint-card">
+        <div class="card-head">
+            <span class="option-icon">G</span>
+            <div><h2>General Complaints</h2><p>Report delays, cleanliness, staff behaviour, or service issues.</p></div>
+        </div>
+        <form method="post" class="form-card">
+            {% csrf_token %}
+            <input type="hidden" name="section" value="general">
+            {{ general_form.as_p }}
+            <button class="primary-btn full" type="submit">Submit Complaint</button>
+        </form>
+    </article>
+
+    <article class="complaint-card security-card">
+        <div class="card-head">
+            <span class="option-icon">S</span>
+            <div><h2>Women's Security</h2><p>Report safety issues, harassment, or urgent passenger security concerns.</p></div>
+        </div>
+        <form method="post" class="form-card">
+            {% csrf_token %}
+            <input type="hidden" name="section" value="women_security">
+            {{ women_form.as_p }}
+            <button class="primary-btn full danger" type="submit">Submit Safety Report</button>
+        </form>
+    </article>
+</section>
+
+{% if recent_complaints %}
+<section class="recent-section">
+    <h2>Your Recent Submissions</h2>
+    <div class="recent-list">
+        {% for complaint in recent_complaints %}
+            <div class="recent-item">
+                <strong>{{ complaint.get_section_display }}</strong>
+                <span>{{ complaint.bus_number }} - {{ complaint.get_complaint_type_display }}</span>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

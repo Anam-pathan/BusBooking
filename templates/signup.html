@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up | BlueLine Transit{% endblock %}
+{% block content %}
+<section class="auth-shell">
+    <div class="auth-panel wide">
+        <p class="eyebrow">Create account</p>
+        <h1>Register for BlueLine Transit</h1>
+        <p class="muted">Use a simple passenger account for ticket booking, bus passes, and complaint tracking.</p>
+        <form method="post" class="form-card grid-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <label>Name {{ form.name }} {{ form.name.errors }}</label>
+            <label>Email {{ form.email }} {{ form.email.errors }}</label>
+            <label>Username {{ form.username }} {{ form.username.errors }}</label>
+            <label>Password {{ form.password1 }} {{ form.password1.errors }}</label>
+            <label>Confirm Password {{ form.password2 }} {{ form.password2.errors }}</label>
+            <button type="submit" class="primary-btn full span-2">Create Account</button>
+        </form>
+        <p class="auth-link">Already registered? <a href="{% url 'login' %}">Login here</a></p>
+    </div>
+</section>
+{% endblock %}

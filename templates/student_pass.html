@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Student Pass | BlueLine Transit{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero student-hero">
+    <div>
+        <p class="eyebrow">Student discount</p>
+        <h1>Apply for a student travel pass</h1>
+        <p>A dedicated form for student name, ID, institution, and preferred bus route.</p>
+    </div>
+</section>
+
+<section class="split-page">
+    <article class="booking-card feature-form">
+        <div class="card-head">
+            <span class="option-icon">S</span>
+            <div><h2>Student pass request</h2><p>Submit your institution details for discounted pass registration.</p></div>
+        </div>
+        <form method="post" class="form-card">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="primary-btn full">Request Student Pass</button>
+        </form>
+    </article>
+    <aside class="side-info-panel student-panel">
+        <h2>Student checklist</h2>
+        <ul class="clean-list">
+            <li>Use the exact student ID from your institution</li>
+            <li>Select the bus route used most often</li>
+            <li>Future document upload can be added later</li>
+        </ul>
+    </aside>
+</section>
+{% endblock %}

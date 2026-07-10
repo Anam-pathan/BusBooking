@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}My Tickets | BlueLine Transit{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero tickets-hero">
+    <div>
+        <p class="eyebrow">Booked tickets</p>
+        <h1>Your booked tickets are visible here</h1>
+        <p>Each booked ticket includes pickup, drop, expiry time, and a simple pickup-to-drop journey tracker.</p>
+    </div>
+    <a href="{% url 'ticket_booking' %}" class="hero-link">Book new ticket</a>
+</section>
+
+<section class="tickets-list">
+    {% if ticket_cards %}
+        {% for card in ticket_cards %}
+            <article class="ticket-card {% if card.is_expired %}expired-ticket{% endif %}">
+                <div class="ticket-topline">
+                    <div>
+                        <span class="ticket-id">Ticket #{{ card.ticket.id }}</span>
+                        <h2>{{ card.ticket.from_stop }} to {{ card.ticket.to_stop }}</h2>
+                    </div>
+                    <span class="status-badge {% if card.is_expired %}expired{% else %}active{% endif %}">
+                        {% if card.is_expired %}Expired{% else %}Valid for 1 hour{% endif %}
+                    </span>
+                </div>
+                <div class="ticket-meta-grid">
+                    <span><strong>Passenger</strong>{{ card.ticket.passenger_name }}</span>
+                    <span><strong>Bus</strong>{{ card.ticket.bus.bus_number }}</span>
+                    <span><strong>Booked</strong>{{ card.ticket.booked_at|date:'d M Y, h:i A' }}</span>
+                    <span><strong>Expires</strong>{{ card.ticket.expires_at|date:'d M Y, h:i A' }}</span>
+                    <span><strong>Passenger</strong>{{ card.ticket.passenger_name }}</span>
+                    <span><strong>Seat</strong>{{ card.ticket.seat_number|default:"—" }}</span>
+                </div>
+                <div class="horizontal-tracker">
+                    {% for point in card.journey_points %}
+                        <div class="horizontal-step {% if forloop.counter0 < card.active_step %}done{% elif forloop.counter0 == card.active_step %}current{% endif %}">
+                            <span></span>
+                            <strong>{% if forloop.first %}Picked{% elif forloop.last %}Drop{% else %}Stop {{ forloop.counter0 }}{% endif %}</strong>
+                            <em>{{ point }}</em>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="ticket-actions">
+                    <a href="{% url 'ticket_tracking' card.ticket.id %}" class="primary-btn">Open full tracker</a>
+    <a href="{% url 'cancel_ticket' card.ticket.id %}" class="secondary-btn cancel-btn">Cancel Ticket</a>
+</div>
+            </article>
+        {% endfor %}
+    {% else %}
+        <article class="empty-state">
+            <h2>No booked tickets yet</h2>
+            <p>Book a normal journey ticket first. After booking, the ticket will appear here with tracking.</p>
+            <a href="{% url 'ticket_booking' %}" class="primary-btn">Book your first ticket</a>
+        </article>
+    {% endif %}
+</section>
+{% endblock %}

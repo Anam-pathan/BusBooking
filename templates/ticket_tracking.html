@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Ticket Tracker | BlueLine Transit{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero tracking-hero">
+    <div>
+        <p class="eyebrow">Ticket #{{ ticket.id }}</p>
+        <h1>{{ ticket.from_stop }} to {{ ticket.to_stop }}</h1>
+        <p>Tracking view for your booked ticket from pickup point to drop point.</p>
+    </div>
+    <div class="status-chip">Journey Active</div>
+</section>
+
+<section class="tracking-layout premium-tracking">
+    <div class="map-panel">
+        <div class="map-topbar">
+            <strong>{{ ticket.bus.bus_number }}</strong>
+            <span>{{ ticket.bus.route_name }}</span>
+        </div>
+        <div class="fake-map">
+            <div class="route-line"></div>
+            <span class="map-pin start">Pickup</span>
+            <span class="map-pin stop-one">Next Stop</span>
+            <span class="map-pin stop-two active">Bus</span>
+            <span class="map-pin end">Drop</span>
+            <div class="road horizontal"></div>
+            <div class="road vertical"></div>
+            <div class="district d1">{{ ticket.from_stop }}</div>
+            <div class="district d2">In Transit</div>
+            <div class="district d3">{{ ticket.to_stop }}</div>
+        </div>
+    </div>
+
+    <div class="tracker-panel">
+        <p class="eyebrow">Pickup to drop</p>
+        <h2>Journey progress</h2>
+        <div class="journey-box strong-box">
+            <span>Passenger</span>
+            <strong>{{ ticket.passenger_name }} is travelling on {{ ticket.bus.bus_number }}.</strong>
+        </div>
+        <div class="progress-track">
+            {% for point in journey_points %}
+                <div class="track-step {% if forloop.counter0 < active_step %}done{% elif forloop.counter0 == active_step %}current{% endif %}">
+                    <span class="step-dot"></span>
+                    <div>
+                        <strong>{% if forloop.first %}Picked{% elif forloop.last %}Dropped{% else %}Stop {{ forloop.counter0 }}{% endif %}</strong>
+                        <p>{{ point }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="journey-box">
+            <span>Ticket timing</span>
+            <strong>Booked {{ ticket.booked_at|date:'h:i A' }} - expires {{ ticket.expires_at|date:'h:i A' }}</strong>
+        </div>
+    </div>
+</section>
+{% endblock %}

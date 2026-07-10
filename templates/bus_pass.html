@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Bus Pass | BlueLine Transit{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero pass-hero">
+    <div>
+        <p class="eyebrow">Regular travel</p>
+        <h1>Apply for a weekly or monthly bus pass</h1>
+        <p>Use this separate pass page for frequent travel requests. Approval logic can be added later.</p>
+    </div>
+</section>
+
+<section class="split-page">
+    <article class="booking-card feature-form">
+        <div class="card-head">
+            <span class="option-icon">P</span>
+            <div><h2>Bus pass request</h2><p>Enter passenger and route details for your pass.</p></div>
+        </div>
+        <form method="post" class="form-card">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="primary-btn full">Request Bus Pass</button>
+        </form>
+    </article>
+    <aside class="side-info-panel accent-panel">
+        <h2>Pass benefits</h2>
+        <ul class="clean-list">
+            <li>Separate pass record saved in SQLite</li>
+            <li>Weekly and monthly options available</li>
+            <li>Ready for future approval and QR code logic</li>
+        </ul>
+    </aside>
+</section>
+{% endblock %}

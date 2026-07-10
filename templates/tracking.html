@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Bus Tracking | BlueLine Transit{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero tracking-hero">
+    <div>
+        <p class="eyebrow">Live style tracker</p>
+        <h1>Bus location and journey progress</h1>
+        <p>Static route UI designed for future GPS integration. Tracking begins from boarding and continues to drop point.</p>
+    </div>
+    <div class="status-chip">Tracking Active</div>
+</section>
+
+<section class="tracking-layout">
+    <div class="map-panel">
+        <div class="map-topbar">
+            <strong>{{ bus.bus_number }}</strong>
+            <span>{{ bus.route_name }}</span>
+        </div>
+        <div class="fake-map">
+            <div class="route-line"></div>
+            <span class="map-pin start">Start</span>
+            <span class="map-pin stop-one">Stop 1</span>
+            <span class="map-pin stop-two active">Bus</span>
+            <span class="map-pin end">End</span>
+            <div class="road horizontal"></div>
+            <div class="road vertical"></div>
+            <div class="district d1">Central</div>
+            <div class="district d2">University</div>
+            <div class="district d3">Tech Park</div>
+        </div>
+    </div>
+
+    <div class="tracker-panel">
+        <p class="eyebrow">Boarding to drop tracker</p>
+        <h2>{{ bus.start_point }} to {{ bus.end_point }}</h2>
+        <div class="progress-track">
+            {% for point in route_points %}
+                <div class="track-step {% if forloop.counter0 < active_step %}done{% elif forloop.counter0 == active_step %}current{% endif %}">
+                    <span class="step-dot"></span>
+                    <div>
+                        <strong>{% if forloop.first %}Picked{% elif forloop.last %}Dropped{% else %}Stop {{ forloop.counter0 }}{% endif %}</strong>
+                        <p>{{ point }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="journey-box">
+            <span>Current status</span>
+            <strong>Passenger boarded. Bus is moving toward {{ bus.stop_2 }}.</strong>
+        </div>
+    </div>
+</section>
+{% endblock %}

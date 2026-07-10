@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}BlueLine Transit | Book Your Journey{% endblock %}
+{% block content %}
+<section class="page-hero dashboard-hero">
+    <div>
+        <p class="eyebrow">Welcome to BlueLine Transit</p>
+        <h1>City bus booking, made simple and reliable</h1>
+        <p>Book normal tickets, weekly or monthly bus passes, discounted student passes, and track your journey live from pickup to drop — all in one place.</p>
+        <div class="ticket-actions" style="margin-top: 24px;">
+            {% if user.is_authenticated %}
+                <a href="{% url 'booking' %}" class="primary-btn">Go to Dashboard</a>
+            {% else %}
+                <a href="{% url 'signup' %}" class="primary-btn">Get Started — Sign Up</a>
+                <a href="{% url 'login' %}" class="secondary-btn">Login</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="service-grid">
+    <div class="service-card primary-service">
+        <span class="service-kicker">Step 1</span>
+        <h2>Create an account</h2>
+        <p>Sign up in seconds with your name and email to start booking journeys.</p>
+    </div>
+    <div class="service-card">
+        <span class="service-kicker">Step 2</span>
+        <h2>Choose your service</h2>
+        <p>Book a single ticket, apply for a bus pass, or register a student pass.</p>
+    </div>
+    <div class="service-card">
+        <span class="service-kicker">Step 3</span>
+        <h2>Track and manage</h2>
+        <p>Follow your bus stop-by-stop, view all your tickets, or cancel anytime.</p>
+    </div>
+</section>
+
+<section class="quick-panel">
+    <div>
+        <p class="eyebrow">Why BlueLine Transit</p>
+        <h2>Real seat availability, real-time tracking, zero hassle</h2>
+        <p class="muted">Every bus shows live seat availability before you book, so you always know what's open.</p>
+    </div>
+</section>
+{% endblock %}

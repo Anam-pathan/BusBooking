@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Cancel Ticket | BlueLine Transit{% endblock %}
+{% block content %}
+<section class="page-hero compact-hero tickets-hero">
+    <div>
+        <p class="eyebrow">Cancel booking</p>
+        <h1>Cancel Ticket #{{ ticket.id }}?</h1>
+        <p>This will permanently remove your ticket and free up the seat for other passengers.</p>
+    </div>
+</section>
+
+<section class="tickets-list">
+    <article class="ticket-card">
+        <div class="ticket-topline">
+            <div>
+                <span class="ticket-id">Ticket #{{ ticket.id }}</span>
+                <h2>{{ ticket.from_stop }} to {{ ticket.to_stop }}</h2>
+            </div>
+        </div>
+        <div class="ticket-meta-grid">
+            <span><strong>Passenger</strong>{{ ticket.passenger_name }}</span>
+            <span><strong>Bus</strong>{{ ticket.bus.bus_number }}</span>
+            <span><strong>Seat</strong>{{ ticket.seat_number|default:"Not assigned" }}</span>
+            <span><strong>Expires</strong>{{ ticket.expires_at|date:'d M Y, h:i A' }}</span>
+        </div>
+        <form method="post" class="ticket-actions">
+            {% csrf_token %}
+            <button type="submit" class="primary-btn cancel-btn">Yes, cancel this ticket</button>
+            <a href="{% url 'my_tickets' %}" class="secondary-btn">No, keep it</a>
+        </form>
+    </article>
+</section>
+{% endblock %}
